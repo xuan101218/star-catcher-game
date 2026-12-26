@@ -137,7 +137,7 @@ function update(dt) {
         playTone(190, .26, 'triangle');
         if (!state.lives) { finish(); return; }
       }
-    } else if (item.y > HEIGHT + 35) {
+    } else if (item.y > (item.type === 'star' ? player.y + player.radius + item.radius : HEIGHT + 35)) {
       objects.splice(i, 1);
       if (item.type === 'star') state.combo = 0;
     }
