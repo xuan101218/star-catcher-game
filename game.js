@@ -102,9 +102,9 @@ function spawn(type) {
   objects.push({ type, x: 35 + Math.random() * (WIDTH - 70), y: -30, radius, speed: (type === 'star' ? 165 : 205) + elapsed * 1.55 + Math.random() * 55, angle: Math.random() * 6, rotation: (Math.random() - .5) * 3 });
 }
 
-function update(dt) {
+function update(dt, clockDelta) {
   if (!state.running || state.paused) return;
-  elapsed += dt;
+  elapsed += clockDelta;
   state.time = Math.max(0, GAME_SECONDS - elapsed);
   if (state.time <= 0) { finish(); return; }
   if (keys.has('ArrowLeft') || keys.has('a')) { player.x -= dt * 430; target = null; }
@@ -195,9 +195,10 @@ function render(t) {
 }
 
 function frame(t) {
-  const dt = Math.min((t - (lastFrame || t)) / 1000, .05);
+  const clockDelta = Math.max(0, (t - (lastFrame || t)) / 1000);
+  const dt = Math.min(clockDelta, .05);
   lastFrame = t;
-  update(dt);
+  update(dt, clockDelta);
   if (state.running && !state.paused) for (const p of particles) {p.x += p.vx * dt;p.y += p.vy * dt;p.life -= dt;}
   particles = particles.filter(p => p.life > 0);
   render(t);
