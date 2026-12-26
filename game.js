@@ -213,7 +213,10 @@ canvas.addEventListener('pointerdown', event => { if (!state.running || state.pa
 canvas.addEventListener('pointermove', event => { if (state.running && !state.paused && (event.buttons || event.pointerType === 'touch')) pointerPosition(event); });
 canvas.addEventListener('pointerup', () => { target = null; });
 window.addEventListener('keydown', event => {
-  if (event.target instanceof Element && event.target.closest('button, a, input, textarea, select, [contenteditable]')) return;
+  if (event.target instanceof Element) {
+    if (event.target.closest('input, textarea, select, [contenteditable]')) return;
+    if (event.key === ' ' && event.target.closest('button, a')) return;
+  }
   const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
   if (['ArrowLeft', 'ArrowRight', ' ', 'a', 'd'].includes(key)) event.preventDefault();
   if (key === ' ' && !event.repeat) { if (state.running) togglePause(); else start(); }
