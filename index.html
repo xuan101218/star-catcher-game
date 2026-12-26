@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10132e">
+  <meta name="description" content="星星捕手：接住星星，躲开陨石！一款支持手机和键盘的免费小游戏。">
+  <title>星星捕手 · 一分钟星际冒险</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar"><a class="brand" href="./" aria-label="星星捕手首页"><span class="brand-icon">✦</span><span>星星捕手</span></a><span class="topbar-note">一分钟星际冒险 <span class="sparkle">✧</span></span></header>
+    <main>
+      <div class="intro"><div class="eyebrow"><span class="dot"></span> 迷你街机 · 即刻开玩</div><h1>把整片星空，<br><em>装进口袋。</em></h1><p>接住闪亮的星星，避开横冲直撞的陨石。<br class="desktop">你能在 60 秒内收集多少光芒？</p></div>
+      <section class="game-card" aria-label="星星捕手游戏">
+        <div class="hud"><div class="metric"><span class="metric-label">得分 SCORE</span><strong id="score">000</strong></div><div class="metric"><span class="metric-label">剩余时间 TIME</span><strong id="time">60<span class="unit">s</span></strong></div><div class="metric"><span class="metric-label">生命 LIVES</span><strong id="lives" aria-label="3 条生命">♥ ♥ ♥</strong></div><button id="pause" class="icon-button" aria-label="暂停游戏" title="暂停游戏" disabled>Ⅱ</button></div>
+        <div class="arena"><canvas id="game" width="900" height="540" aria-label="游戏区域：左右移动飞船接星星，避开陨石"></canvas><div id="overlay" class="overlay"><div class="overlay-content"><span id="overlay-symbol" class="overlay-symbol">✦</span><span id="overlay-kicker" class="overlay-kicker">准备好出发了吗？</span><h2 id="overlay-title">追逐星光的<br>小小冒险</h2><p id="overlay-description">接住星星得分，避开陨石守护飞船。<br>连续接住还能获得连击加分！</p><button id="action" class="primary-button">开始游戏 <span>↗</span></button></div></div><div id="combo" class="combo" aria-live="polite"></div></div>
+        <div class="game-footer"><div class="controls"><span class="keycap">←</span><span class="keycap">→</span><span>或 <b>A</b> / <b>D</b> 移动</span><span class="separator">·</span><span>手机上拖动飞船</span></div><button id="sound" class="text-button" aria-label="开启音效">♪ 音效关闭</button></div>
+      </section>
+      <div class="below"><div class="tip"><span class="tip-icon star">✦</span><div><strong>接住星星</strong><span>每颗 +10 分，连击有奖励</span></div></div><div class="tip"><span class="tip-icon rock">◆</span><div><strong>躲开陨石</strong><span>被撞到会失去一颗心</span></div></div><div class="best">个人最佳 <strong id="best">000</strong> <span>✧</span></div></div>
+    </main>
+    <footer>为每一位喜欢星空的你制作 <span>✦</span> 无需下载，随时再来玩</footer>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
